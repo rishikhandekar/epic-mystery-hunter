@@ -3,17 +3,16 @@ on: workflow_dispatch
 permissions:
   contents: write
 jobs:
-  unzip:
+  patch:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o epic-mystery-hunter.zip
-          cp -r epic-mystery-hunter/. .
-          rm -r epic-mystery-hunter epic-mystery-hunter.zip
-          printf 'node_modules\n.next\n' > .gitignore
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add -A
-          git commit -m "Unzip app"
+          sed -i 's#https://graphql.epicgames.com/graphql#https://store.epicgames.com/graphql#' app/api/catalog/route.ts
+          sed -i 's#const \[newOnly, setNewOnly\] = useState(false);#&\n  const [sale, setSale] = useState("");#' app/page.tsx
+          sed -i 's#(!newOnly || !find(g))#& \&\& (!sale || String(g.isOnSale) === sale)#' app/page.tsx
+          sed -i 's#<label className="ctl">#<select aria-label="Sale" className="ctl" value={sale} onChange={(e) => setSale(e.target.value)}><option value="">Sale and full price</option><option value="true">On sale</option><option value="false">Not on sale</option></select>\n        &#' app/page.tsx
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git commit -am "Fix catalog address, add sale filter"
           git push
