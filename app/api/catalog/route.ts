@@ -50,7 +50,7 @@ export async function GET(req: NextRequest) {
     releaseDate: q.get("releaseDate") || undefined, withPrice: true, withPromotions: true,
   };
   try {
-    const json = await epicJson("https://graphql.epicgames.com/graphql", { method: "POST", body: JSON.stringify({ query: QUERY, variables }) });
+    const json = await epicJson("https://store.epicgames.com/graphql", { method: "POST", body: JSON.stringify({ query: QUERY, variables }) });
     const s = json.data.Catalog.searchStore;
     return NextResponse.json({ items: s.elements.map((e: any) => shape(e, country, false)), total: s.paging.total, fallback: null });
   } catch (err) {

@@ -14,6 +14,7 @@ export default function Home() {
   const [f, setF] = useState({ keywords: "", type: "all", sortBy: "releaseDate", sortDir: "DESC", country: "US", tag: "", year: "", start: 0 });
   const [tier, setTier] = useState("");
   const [newOnly, setNewOnly] = useState(false);
+  const [sale, setSale] = useState("");
   const [now, setNow] = useState(0);
   const [draft, setDraft] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
@@ -66,7 +67,7 @@ export default function Home() {
   const up = slot?.upcoming;
   const left = up && now ? Math.max(0, Date.parse(up.startDate) - now) / 1000 : 0;
   const clock = [["days", left / 86400], ["hours", (left / 3600) % 24], ["min", (left / 60) % 60], ["sec", left % 60]] as const;
-  const items = (cat?.items ?? []).filter((g: any) => (!tier || g.tier === tier) && (!newOnly || !find(g)));
+  const items = (cat?.items ?? []).filter((g: any) => (!tier || g.tier === tier) && (!newOnly || !find(g)) && (!sale || String(g.isOnSale) === sale));
   const select = (key: "type" | "sortBy" | "sortDir" | "country", opts: string[][]) => (
     <select aria-label={key} className="ctl" value={f[key]} onChange={(e) => set({ [key]: e.target.value })}>
       {opts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -120,6 +121,7 @@ export default function Home() {
         <select aria-label="Tier" className="ctl" value={tier} onChange={(e) => setTier(e.target.value)}>
           <option value="">All tiers</option><option>AAA</option><option>AA</option><option>Indie</option>
         </select>
+        <select aria-label="Sale" className="ctl" value={sale} onChange={(e) => setSale(e.target.value)}><option value="">Sale and full price</option><option value="true">On sale</option><option value="false">Not on sale</option></select>
         <label className="ctl"><input type="checkbox" checked={newOnly} onChange={(e) => setNewOnly(e.target.checked)} /> Never free before</label>
       </div>
 
