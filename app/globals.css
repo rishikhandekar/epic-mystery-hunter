@@ -1,0 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap");
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-white;font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.ctl{@apply rounded-md bg-panel border border-white/15 px-3 py-2 text-sm}
